@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+data/
+output/
+.env
+tombstones.json
+
+dsh-plugin/data/
+dsh-plugin/node_modules/

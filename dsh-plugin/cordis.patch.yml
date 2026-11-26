@@ -1,0 +1,5 @@
+- insert:
+    - id: context-metabolism
+      name: dsh-plugin-context-metabolism
+      config:
+        dataDir: ''
