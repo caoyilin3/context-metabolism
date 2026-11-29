@@ -84,3 +84,12 @@ node --test test/logic.test.mjs
 
 `context_sweep` 手动清理过期项；`context_remember` / `context_recall` 和插件加载时也会顺手清理。
 过期项标记为 `expired` 保留审计，但不再被召回。
+
+
+## 召回
+
+- 精确短语命中：0.95；
+- 同义词扩展：论文 ↔ paper/文章，项目 ↔ 工程/project，专利 ↔ patent/知识产权，目标 ↔ goal/计划，模型 ↔ model/算法；
+- 中文双字 n-gram 余弦 + **查询覆盖率**（短查询命中不会被长文本稀释）。
+
+阈值 0.15。全部本地计算，不依赖 embedding 模型；后续可替换为真实向量服务。

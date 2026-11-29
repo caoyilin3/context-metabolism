@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { similarity } from "../lib/semantic.js";
 import {
   compactTurns,
   correct,
@@ -109,4 +110,15 @@ test("compacts oldest low-value block and keeps recent turns", () => {
 test("queryTokens handles Chinese without spaces", () => {
   assert.deepEqual(queryTokens("知识代谢"), ["知识", "识代", "代谢"]);
   assert.deepEqual(queryTokens("KGM 项目"), ["KGM", "项目"]);
+});
+
+test("semantic recall: synonyms and unrelated queries", () => {
+  const dir = tempDir();
+  remember(dir, "项目这周要交初稿");
+  remember(dir, "我正在写知识代谢论文");
+
+  assert.ok(recall(dir, "工程").some((i) => i.text.includes("项目")));
+  assert.ok(recall(dir, "paper").some((i) => i.text.includes("论文")));
+  assert.equal(recall(dir, "股票行情").length, 0);
+  assert.ok(similarity("论文", "我正在写知识代谢论文") > 0.9);
 });

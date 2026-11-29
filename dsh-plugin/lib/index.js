@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
+// v0.2.2 — semantic recall + null-safe expire_at
 // Context Metabolism — DSH plugin wiring. Zero DSH imports so the loader never
 // has to resolve peer packages from the plugin directory.
 
@@ -136,6 +137,7 @@ const TOOLS = [
         status: { type: "string" },
         tier: { type: "string" },
         expire_at: { type: "string" },
+        score: { type: "number" },
       })),
     }),
     title: "Recall context",
@@ -202,7 +204,7 @@ function renderText(name, value) {
   }
   if (name === "context_recall") {
     return value.items.length
-      ? value.items.map((i) => `${i.id} [${i.tier}]: ${i.text}`).join("\n")
+      ? value.items.map((i) => `${i.id} [${i.tier}] ${i.score}: ${i.text}`).join("\n")
       : "No active facts matched.";
   }
   if (name === "context_correct") {

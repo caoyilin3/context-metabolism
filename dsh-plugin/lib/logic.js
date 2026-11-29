@@ -10,6 +10,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import os from "node:os";
+import { similarity, SEARCH_THRESHOLD } from "./semantic.js";
 
 export const HIGH_VALUE_KEYWORDS = [
   "我叫", "我的名字", "我是", "我偏好", "我喜欢", "我正在", "我的目标",
@@ -186,14 +187,13 @@ function isExpired(item, now) {
 /** Recall active, unexpired facts; every hit renews L2 (LRU) and bumps `hits`. */
 export function recall(dataDir, query, limit = 3, options = {}) {
   const store = loadStore(dataDir);
-  const tokens = queryTokens(query);
   const now = Date.now();
   const hits = [];
   for (const item of store.items) {
     if (item.status !== "active") continue;
     if (isExpired(item, now)) continue;
-    const score = tokens.filter((t) => item.text.includes(t)).length;
-    if (score > 0) hits.push({ item, score });
+    const score = similarity(query, item.text);
+    if (score >= SEARCH_THRESHOLD) hits.push({ item, score });
   }
   hits.sort((a, b) => b.score - a.score || b.item.hits - a.item.hits);
   const chosen = hits.slice(0, limit);
@@ -210,12 +210,13 @@ export function recall(dataDir, query, limit = 3, options = {}) {
     }
     saveStore(dataDir, store);
   }
-  return chosen.map(({ item }) => ({
+  return chosen.map(({ item, score }) => ({
     id: item.id,
     text: item.text,
     status: item.status,
     tier: item.tier,
-    expire_at: item.expire_at,
+    expire_at: item.expire_at ?? "",
+    score: Number(score.toFixed(3)),
   }));
 }
 
