@@ -64,3 +64,7 @@ node --test test/logic.test.mjs
 ## 卸载
 
 删除 profile 的 `node_modules/dsh-plugin-context-metabolism`，并删掉 `cordis.patch.yml` 里的 `context-metabolism` 行。
+
+## 兼容性
+
+插件只用 Node 内置模块，不 import 任何 `@deepseek-ai/*` 包，因此不触发 DSH 的运行时版本门禁。已在 DSH 0.2.1-rc.5 实测通过（启动日志：`module loaded → apply() called → registered 5 tools`）。

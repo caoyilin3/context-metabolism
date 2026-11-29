@@ -8,3 +8,5 @@ tombstones.json
 
 dsh-plugin/data/
 dsh-plugin/node_modules/
+*.log
+boot-check*.txt
