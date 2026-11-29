@@ -1,7 +1,7 @@
 {
   "name": "dsh-plugin-context-metabolism",
-  "version": "0.1.0",
-  "description": "Context Metabolism for DeepSeek Harness: score, compact, remember, recall and correct agent context.",
+  "version": "0.2.0",
+  "description": "Context Metabolism for DeepSeek Harness: L1/L2/L3 context cache with score, compact, remember, recall, correct.",
   "type": "module",
   "main": "lib/index.js",
   "exports": {

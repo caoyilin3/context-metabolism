@@ -9,6 +9,7 @@
 | `context_remember` | 持久化一条事实（名字、偏好、目标） |
 | `context_recall` | 按关键词召回仍有效的事实（superseded 的不返回） |
 | `context_correct` | 用新事实取代旧事实，旧事实停止被召回 |
+| `context_sweep` | 清理过期项并返回各层活跃数量 |
 
 存储是一个 JSON 文件（默认 `~/.dsh/storages/context-metabolism/context.json`），写入用临时文件 + rename，零第三方依赖。
 
@@ -68,3 +69,18 @@ node --test test/logic.test.mjs
 ## 兼容性
 
 插件只用 Node 内置模块，不 import 任何 `@deepseek-ai/*` 包，因此不触发 DSH 的运行时版本门禁。已在 DSH 0.2.1-rc.5 实测通过（启动日志：`module loaded → apply() called → registered 5 tools`）。
+
+
+## 三级缓存
+
+| 层 | 用途 | TTL | 续期 |
+| --- | --- | --- | --- |
+| **L1** 永久 | 姓名、目标、核心设定 | 永不过期 | — |
+| **L2** 工作记忆 | 项目进度、近期方案 | 90 天 | 每次 recall 续期（LRU） |
+| **L3** 瞬时 | 寒暄、天气、废话 | 7 天 | 不续期 |
+
+`context_remember` 会按内容自动判层（姓名/目标 → L1，普通陈述 → L2，闲聊 → L3），
+也可以用 `tier: "L1" | "L2" | "L3"` 强制指定。
+
+`context_sweep` 手动清理过期项；`context_remember` / `context_recall` 和插件加载时也会顺手清理。
+过期项标记为 `expired` 保留审计，但不再被召回。
