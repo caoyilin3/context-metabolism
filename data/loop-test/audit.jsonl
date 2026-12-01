@@ -1,4 +1,0 @@
-{"timestamp": "2026-11-24T14:05:20.398172+00:00", "action": "create", "item_id": "fake_science-af09fe4fb6", "detail": "创建 fake_science: 网传A公司破产"}
-{"timestamp": "2026-11-24T14:05:20.414013+00:00", "action": "create", "item_id": "supplement-f66f1db261", "detail": "创建 supplement: 辟谣：A公司运营正常"}
-{"timestamp": "2026-11-24T14:05:20.414013+00:00", "action": "deprecate", "item_id": "fake_science-af09fe4fb6", "detail": "superseded_by:supplement-f66f1db261"}
-{"timestamp": "2026-11-24T14:05:20.414013+00:00", "action": "supersede", "item_id": "fake_science-af09fe4fb6", "detail": "被 supplement-f66f1db261 取代"}

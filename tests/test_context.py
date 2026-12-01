@@ -5,12 +5,11 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from _support import kernel_available
+from _support import kernel_available, KG_PATH
 
 from kgm.context import ContextManager, score_text
 from kgm.kernel import KnowledgeBase
 
-KG_PATH = Path(r"D:\knowledge_graph_clean")
 
 
 class TestScoring(unittest.TestCase):

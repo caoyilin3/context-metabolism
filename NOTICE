@@ -1,7 +1,8 @@
-﻿kg_metabolism
+﻿Context Metabolism
 Copyright 2026 曹译霖
 
 This product is licensed under the Apache License, Version 2.0 (see LICENSE).
 
-This product builds on knowledge-graph, which is licensed under the
-Apache License, Version 2.0. See that project's NOTICE for attribution.
+It is designed to extend kg_metabolism and builds on knowledge-graph,
+both of which are licensed under the Apache License, Version 2.0.
+See their NOTICE files for attribution.
