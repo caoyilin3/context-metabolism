@@ -1,0 +1,70 @@
+{
+  "started_at": "2026-11-22T14:04:39.580213+00:00",
+  "finished_at": "2026-11-22T14:04:39.682956+00:00",
+  "source": "D:\\kg_metabolism\\samples\\articles.jsonl",
+  "extractor": "offline-fixture",
+  "model": "offline-fixture",
+  "articles": 12,
+  "items_by_kind": {
+    "news": 6,
+    "knowledge": 2,
+    "misinformation": 2,
+    "correction": 2
+  },
+  "added": 10,
+  "duplicates": 0,
+  "skipped_deleted": 2,
+  "add_errors": [],
+  "corrections_linked": 2,
+  "corrections_unlinked": 0,
+  "chains": [
+    {
+      "fake": "fake_science-c0b72de197",
+      "supplement": "supplement-0f80d63e74",
+      "chain": {
+        "item": "ContentItem(id='fake_science-c0b72de197', title='柠檬水可以治癌', content='喝柠檬水可以治癌', content_type='fake_science', created_at=datetime.datetime(2026, 11, 19, 0, 0, tzinfo=datetime.timezone.utc), status=<Status.DEPRECATED: 'deprecated'>, tags=['健康谣言', '癌症', '柠檬水'], expire_at=datetime.datetime(2026, 11, 22, 14, 4, 39, 653639, tzinfo=datetime.timezone.utc), superseded_by='supplement-0f80d63e74', corrects=None, related_ids=['supplement-0f80d63e74'], metadata={'source': 'wechat_mock', 'url': 'https://example.com/lemon', 'source_id': 'art-008', 'published_at': '2026-11-19', 'confidence': 0.9, 'extractor': 'offline-fixture', 'kind': 'misinformation'}, revision=1)",
+        "corrects": [],
+        "corrected_by": [
+          "ContentItem(id='supplement-0f80d63e74', title='辟谣：柠檬水不能治癌', content='没有临床证据表明柠檬水可以治疗癌症', content_type='supplement', created_at=datetime.datetime(2026, 11, 20, 0, 0, tzinfo=datetime.timezone.utc), status=<Status.ACTIVE: 'active'>, tags=['辟谣', '健康', '癌症'], expire_at=None, superseded_by=None, corrects='fake_science-c0b72de197', related_ids=[], metadata={'source': 'factcheck_mock', 'url': 'https://example.com/lemon-fact', 'source_id': 'art-010', 'published_at': '2026-11-20', 'confidence': 0.95, 'extractor': 'offline-fixture', 'kind': 'correction'}, revision=2)"
+        ],
+        "chain_length": 1
+      }
+    },
+    {
+      "fake": "fake_science-b47e42d47c",
+      "supplement": "supplement-6daefd1cb1",
+      "chain": {
+        "item": "ContentItem(id='fake_science-b47e42d47c', title='AI 将在 2027 年取代 80% 程序员', content='AI 将在 2027 年取代 80% 的程序员', content_type='fake_science', created_at=datetime.datetime(2026, 11, 19, 0, 0, tzinfo=datetime.timezone.utc), status=<Status.DEPRECATED: 'deprecated'>, tags=['AI', '就业', '谣言'], expire_at=datetime.datetime(2026, 11, 22, 14, 4, 39, 671418, tzinfo=datetime.timezone.utc), superseded_by='supplement-6daefd1cb1', corrects=None, related_ids=['supplement-6daefd1cb1'], metadata={'source': 'weibo_mock', 'url': 'https://example.com/ai-dev', 'source_id': 'art-009', 'published_at': '2026-11-19', 'confidence': 0.88, 'extractor': 'offline-fixture', 'kind': 'misinformation'}, revision=1)",
+        "corrects": [],
+        "corrected_by": [
+          "ContentItem(id='supplement-6daefd1cb1', title='辟谣：AI 取代 80% 程序员查无出处', content='“AI 将在 2027 年取代 80% 程序员”没有可靠来源', content_type='supplement', created_at=datetime.datetime(2026, 11, 21, 0, 0, tzinfo=datetime.timezone.utc), status=<Status.ACTIVE: 'active'>, tags=['辟谣', 'AI', '就业'], expire_at=None, superseded_by=None, corrects='fake_science-b47e42d47c', related_ids=[], metadata={'source': 'factcheck_mock', 'url': 'https://example.com/ai-dev-fact', 'source_id': 'art-011', 'published_at': '2026-11-21', 'confidence': 0.93, 'extractor': 'offline-fixture', 'kind': 'correction'}, revision=2)"
+        ],
+        "chain_length": 1
+      }
+    }
+  ],
+  "cleanup": {
+    "deleted": [],
+    "archived": [],
+    "deprecated": [],
+    "expired": [],
+    "handled": 0,
+    "total_active": 8,
+    "dry_run": false
+  },
+  "snapshot": {
+    "total": 10,
+    "active": 8,
+    "active_by_type": {
+      "news": 4,
+      "supplement": 2,
+      "science": 2
+    },
+    "deprecated_misinformation": 2,
+    "metabolism_rate": 0.2,
+    "run_handled": 2,
+    "run_metabolism_rate": 0.2
+  },
+  "warnings": [],
+  "report_paths": {}
+}

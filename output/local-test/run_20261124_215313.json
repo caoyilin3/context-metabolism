@@ -1,0 +1,40 @@
+{
+  "started_at": "2026-11-24T13:51:07.819301+00:00",
+  "finished_at": "2026-11-24T13:53:13.806203+00:00",
+  "source": "samples\\articles_small.jsonl",
+  "extractor": "deepseek",
+  "model": "local-deepseek-1.5b",
+  "articles": 4,
+  "items_by_kind": {
+    "knowledge": 4
+  },
+  "added": 4,
+  "duplicates": 0,
+  "skipped_deleted": 0,
+  "add_errors": [],
+  "corrections_linked": 0,
+  "corrections_unlinked": 0,
+  "chains": [],
+  "cleanup": {
+    "deleted": [],
+    "archived": [],
+    "deprecated": [],
+    "expired": [],
+    "handled": 0,
+    "total_active": 4,
+    "dry_run": false
+  },
+  "snapshot": {
+    "total": 4,
+    "active": 4,
+    "active_by_type": {
+      "science": 4
+    },
+    "deprecated_misinformation": 0,
+    "metabolism_rate": 0.0,
+    "run_handled": 0,
+    "run_metabolism_rate": 0.0
+  },
+  "warnings": [],
+  "report_paths": {}
+}

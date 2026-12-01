@@ -1,0 +1,81 @@
+{
+  "items": {
+    "fake_science-af09fe4fb6": {
+      "content": "A公司破产",
+      "content_type": "fake_science",
+      "corrects": null,
+      "created_at": "2026-11-24T00:00:00+00:00",
+      "expire_at": "2026-11-24T14:09:17.272069+00:00",
+      "id": "fake_science-af09fe4fb6",
+      "metadata": {
+        "confidence": 0.9,
+        "extractor": "deepseek",
+        "kind": "misinformation",
+        "published_at": "2026-11-24",
+        "source": "test",
+        "source_id": "cl-1",
+        "url": ""
+      },
+      "related_ids": [
+        "supplement-fe0c9ad861"
+      ],
+      "revision": 1,
+      "status": "deprecated",
+      "superseded_by": "supplement-fe0c9ad861",
+      "tags": [
+        "谣言"
+      ],
+      "title": "网传A公司破产"
+    },
+    "news-6fd46cc211": {
+      "content": "阿里云开源 Qwen4 系列模型模型阿里云开源",
+      "content_type": "news",
+      "corrects": null,
+      "created_at": "2026-11-24T00:00:00+00:00",
+      "expire_at": "2026-12-01T00:00:00+00:00",
+      "id": "news-6fd46cc211",
+      "metadata": {
+        "confidence": 0.7,
+        "extractor": "deepseek",
+        "kind": "news",
+        "published_at": "2026-11-24",
+        "source": "test",
+        "source_id": "cl-4",
+        "url": ""
+      },
+      "related_ids": [],
+      "revision": 1,
+      "status": "active",
+      "superseded_by": null,
+      "tags": [],
+      "title": "阿里开源 Qwen4 系列模型"
+    },
+    "supplement-fe0c9ad861": {
+      "content": "A公司运营正常，现金流充足。",
+      "content_type": "supplement",
+      "corrects": "fake_science-af09fe4fb6",
+      "created_at": "2026-11-24T00:00:00+00:00",
+      "expire_at": null,
+      "id": "supplement-fe0c9ad861",
+      "metadata": {
+        "confidence": 0.9,
+        "extractor": "deepseek",
+        "kind": "correction",
+        "published_at": "2026-11-24",
+        "source": "test",
+        "source_id": "cl-2",
+        "url": ""
+      },
+      "related_ids": [],
+      "revision": 2,
+      "status": "active",
+      "superseded_by": null,
+      "tags": [
+        "辟谣"
+      ],
+      "title": "辟谣：A公司运营正常"
+    }
+  },
+  "saved_at": "2026-11-24T14:09:17.287993+00:00",
+  "schema_version": 2
+}

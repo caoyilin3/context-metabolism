@@ -1,0 +1,58 @@
+{
+  "items": {
+    "fake_science-af09fe4fb6": {
+      "content": "A公司破产",
+      "content_type": "fake_science",
+      "corrects": null,
+      "created_at": "2026-11-24T00:00:00+00:00",
+      "expire_at": "2026-11-24T14:05:20.414013+00:00",
+      "id": "fake_science-af09fe4fb6",
+      "metadata": {
+        "confidence": 0.9,
+        "extractor": "deepseek",
+        "kind": "misinformation",
+        "published_at": "2026-11-24",
+        "source": "test",
+        "source_id": "cl-1",
+        "url": ""
+      },
+      "related_ids": [
+        "supplement-f66f1db261"
+      ],
+      "revision": 1,
+      "status": "deprecated",
+      "superseded_by": "supplement-f66f1db261",
+      "tags": [
+        "谣言"
+      ],
+      "title": "网传A公司破产"
+    },
+    "supplement-f66f1db261": {
+      "content": "A公司运营正常，现金流充足，员工正常上班。",
+      "content_type": "supplement",
+      "corrects": "fake_science-af09fe4fb6",
+      "created_at": "2026-11-24T00:00:00+00:00",
+      "expire_at": null,
+      "id": "supplement-f66f1db261",
+      "metadata": {
+        "confidence": 0.9,
+        "extractor": "deepseek",
+        "kind": "correction",
+        "published_at": "2026-11-24",
+        "source": "test",
+        "source_id": "cl-2",
+        "url": ""
+      },
+      "related_ids": [],
+      "revision": 2,
+      "status": "active",
+      "superseded_by": null,
+      "tags": [
+        "辟谣"
+      ],
+      "title": "辟谣：A公司运营正常"
+    }
+  },
+  "saved_at": "2026-11-24T14:05:20.414013+00:00",
+  "schema_version": 2
+}

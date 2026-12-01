@@ -1,0 +1,280 @@
+{
+  "items": {
+    "fake_science-b47e42d47c": {
+      "content": "AI 将在 2027 年取代 80% 的程序员",
+      "content_type": "fake_science",
+      "corrects": null,
+      "created_at": "2026-11-19T00:00:00+00:00",
+      "expire_at": "2026-11-22T14:01:49.718010+00:00",
+      "id": "fake_science-b47e42d47c",
+      "metadata": {
+        "confidence": 0.88,
+        "extractor": "offline-fixture",
+        "kind": "misinformation",
+        "published_at": "2026-11-19",
+        "source": "weibo_mock",
+        "source_id": "art-009",
+        "url": "https://example.com/ai-dev"
+      },
+      "related_ids": [
+        "supplement-6daefd1cb1"
+      ],
+      "revision": 1,
+      "status": "deprecated",
+      "superseded_by": "supplement-6daefd1cb1",
+      "tags": [
+        "AI",
+        "就业",
+        "谣言"
+      ],
+      "title": "AI 将在 2027 年取代 80% 程序员"
+    },
+    "fake_science-c0b72de197": {
+      "content": "喝柠檬水可以治癌",
+      "content_type": "fake_science",
+      "corrects": null,
+      "created_at": "2026-11-19T00:00:00+00:00",
+      "expire_at": "2026-11-22T14:01:49.702478+00:00",
+      "id": "fake_science-c0b72de197",
+      "metadata": {
+        "confidence": 0.9,
+        "extractor": "offline-fixture",
+        "kind": "misinformation",
+        "published_at": "2026-11-19",
+        "source": "wechat_mock",
+        "source_id": "art-008",
+        "url": "https://example.com/lemon"
+      },
+      "related_ids": [
+        "supplement-0f80d63e74"
+      ],
+      "revision": 1,
+      "status": "deprecated",
+      "superseded_by": "supplement-0f80d63e74",
+      "tags": [
+        "健康谣言",
+        "癌症",
+        "柠檬水"
+      ],
+      "title": "柠檬水可以治癌"
+    },
+    "news-6ed7ae15b1": {
+      "content": "OpenAI 于 2026 年 11 月发布 GPT-5.1，推理与代码能力提升且 API 价格不变",
+      "content_type": "news",
+      "corrects": null,
+      "created_at": "2026-11-20T00:00:00+00:00",
+      "expire_at": "2026-11-27T00:00:00+00:00",
+      "id": "news-6ed7ae15b1",
+      "metadata": {
+        "confidence": 0.9,
+        "extractor": "offline-fixture",
+        "kind": "news",
+        "published_at": "2026-11-20",
+        "source": "techcrunch_mock",
+        "source_id": "art-001",
+        "url": "https://example.com/gpt51"
+      },
+      "related_ids": [],
+      "revision": 1,
+      "status": "active",
+      "superseded_by": null,
+      "tags": [
+        "OpenAI",
+        "GPT-5.1",
+        "模型发布"
+      ],
+      "title": "OpenAI 发布 GPT-5.1"
+    },
+    "news-8b386182e9": {
+      "content": "某国产模型 API 将于 2026 年 11 月 25 日停止服务",
+      "content_type": "news",
+      "corrects": null,
+      "created_at": "2026-11-22T00:00:00+00:00",
+      "expire_at": "2026-11-25T00:00:00+00:00",
+      "id": "news-8b386182e9",
+      "metadata": {
+        "confidence": 0.9,
+        "extractor": "offline-fixture",
+        "kind": "news",
+        "published_at": "2026-11-22",
+        "source": "techcrunch_mock",
+        "source_id": "art-012",
+        "url": "https://example.com/sunset"
+      },
+      "related_ids": [],
+      "revision": 2,
+      "status": "active",
+      "superseded_by": null,
+      "tags": [
+        "模型",
+        "停服",
+        "公告"
+      ],
+      "title": "某国产模型 11 月 25 日停止服务"
+    },
+    "news-d47c85f6da": {
+      "content": "阿里云以 Apache-2.0 许可开源 Qwen4 系列，包含 7B、32B、72B 三个规格",
+      "content_type": "news",
+      "corrects": null,
+      "created_at": "2026-11-18T00:00:00+00:00",
+      "expire_at": "2026-11-25T00:00:00+00:00",
+      "id": "news-d47c85f6da",
+      "metadata": {
+        "confidence": 0.9,
+        "extractor": "offline-fixture",
+        "kind": "news",
+        "published_at": "2026-11-18",
+        "source": "github_mock",
+        "source_id": "art-003",
+        "url": "https://example.com/qwen4"
+      },
+      "related_ids": [],
+      "revision": 1,
+      "status": "active",
+      "superseded_by": null,
+      "tags": [
+        "阿里云",
+        "Qwen4",
+        "开源"
+      ],
+      "title": "阿里开源 Qwen4 系列模型"
+    },
+    "news-f1cca419f6": {
+      "content": "智谱 AI 完成 2 亿美元 B 轮融资，资金用于多模态研发与海外拓展",
+      "content_type": "news",
+      "corrects": null,
+      "created_at": "2026-11-21T00:00:00+00:00",
+      "expire_at": "2026-11-28T00:00:00+00:00",
+      "id": "news-f1cca419f6",
+      "metadata": {
+        "confidence": 0.88,
+        "extractor": "offline-fixture",
+        "kind": "news",
+        "published_at": "2026-11-21",
+        "source": "techcrunch_mock",
+        "source_id": "art-002",
+        "url": "https://example.com/zhipu-b"
+      },
+      "related_ids": [],
+      "revision": 1,
+      "status": "active",
+      "superseded_by": null,
+      "tags": [
+        "智谱",
+        "融资",
+        "大模型"
+      ],
+      "title": "智谱完成 2 亿美元 B 轮融资"
+    },
+    "science-29ee695de3": {
+      "content": "连续一周每晚睡眠不足 6 小时会降低情景记忆的巩固效果",
+      "content_type": "science",
+      "corrects": null,
+      "created_at": "2026-11-10T00:00:00+00:00",
+      "expire_at": null,
+      "id": "science-29ee695de3",
+      "metadata": {
+        "confidence": 0.82,
+        "extractor": "offline-fixture",
+        "kind": "knowledge",
+        "published_at": "2026-11-10",
+        "source": "arxiv_mock",
+        "source_id": "art-006",
+        "url": "https://example.com/sleep-memory"
+      },
+      "related_ids": [],
+      "revision": 1,
+      "status": "active",
+      "superseded_by": null,
+      "tags": [
+        "睡眠",
+        "记忆",
+        "神经科学"
+      ],
+      "title": "睡眠不足损害记忆巩固"
+    },
+    "science-f1939be33b": {
+      "content": "CAP 定理指分布式系统无法同时满足一致性、可用性与分区容忍，分区发生时需在一致性与可用性间取舍",
+      "content_type": "science",
+      "corrects": null,
+      "created_at": "2026-11-12T00:00:00+00:00",
+      "expire_at": null,
+      "id": "science-f1939be33b",
+      "metadata": {
+        "confidence": 0.95,
+        "extractor": "offline-fixture",
+        "kind": "knowledge",
+        "published_at": "2026-11-12",
+        "source": "medium_mock",
+        "source_id": "art-007",
+        "url": "https://example.com/cap"
+      },
+      "related_ids": [],
+      "revision": 1,
+      "status": "active",
+      "superseded_by": null,
+      "tags": [
+        "分布式系统",
+        "CAP",
+        "一致性"
+      ],
+      "title": "CAP 定理的准确含义"
+    },
+    "supplement-0f80d63e74": {
+      "content": "没有临床证据表明柠檬水可以治疗癌症",
+      "content_type": "supplement",
+      "corrects": "fake_science-c0b72de197",
+      "created_at": "2026-11-20T00:00:00+00:00",
+      "expire_at": null,
+      "id": "supplement-0f80d63e74",
+      "metadata": {
+        "confidence": 0.95,
+        "extractor": "offline-fixture",
+        "kind": "correction",
+        "published_at": "2026-11-20",
+        "source": "factcheck_mock",
+        "source_id": "art-010",
+        "url": "https://example.com/lemon-fact"
+      },
+      "related_ids": [],
+      "revision": 2,
+      "status": "active",
+      "superseded_by": null,
+      "tags": [
+        "辟谣",
+        "健康",
+        "癌症"
+      ],
+      "title": "辟谣：柠檬水不能治癌"
+    },
+    "supplement-6daefd1cb1": {
+      "content": "“AI 将在 2027 年取代 80% 程序员”没有可靠来源",
+      "content_type": "supplement",
+      "corrects": "fake_science-b47e42d47c",
+      "created_at": "2026-11-21T00:00:00+00:00",
+      "expire_at": null,
+      "id": "supplement-6daefd1cb1",
+      "metadata": {
+        "confidence": 0.93,
+        "extractor": "offline-fixture",
+        "kind": "correction",
+        "published_at": "2026-11-21",
+        "source": "factcheck_mock",
+        "source_id": "art-011",
+        "url": "https://example.com/ai-dev-fact"
+      },
+      "related_ids": [],
+      "revision": 2,
+      "status": "active",
+      "superseded_by": null,
+      "tags": [
+        "辟谣",
+        "AI",
+        "就业"
+      ],
+      "title": "辟谣：AI 取代 80% 程序员查无出处"
+    }
+  },
+  "saved_at": "2026-11-22T14:01:49.734276+00:00",
+  "schema_version": 2
+}

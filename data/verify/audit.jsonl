@@ -1,0 +1,7 @@
+{"timestamp": "2026-11-24T14:32:46.721678+00:00", "action": "create", "item_id": "fake_science-af09fe4fb6", "detail": "创建 fake_science: 网传A公司破产"}
+{"timestamp": "2026-11-24T14:32:56.764162+00:00", "action": "create", "item_id": "news-34c08122af", "detail": "创建 news: 某芯片厂宣布 3nm 工艺量产"}
+{"timestamp": "2026-11-24T14:33:02.213380+00:00", "action": "create", "item_id": "news-6fd46cc211", "detail": "创建 news: 阿里开源 Qwen4 系列模型"}
+{"timestamp": "2026-11-24T14:33:02.225201+00:00", "action": "create", "item_id": "supplement-796c9d8108", "detail": "创建 supplement: 辟谣：A公司运营正常"}
+{"timestamp": "2026-11-24T14:33:02.225201+00:00", "action": "deprecate", "item_id": "fake_science-af09fe4fb6", "detail": "superseded_by:supplement-796c9d8108"}
+{"timestamp": "2026-11-24T14:33:02.248002+00:00", "action": "supersede", "item_id": "fake_science-af09fe4fb6", "detail": "被 supplement-796c9d8108 取代"}
+{"timestamp": "2026-11-24T14:33:02.269634+00:00", "action": "delete", "item_id": "news-34c08122af", "detail": "expired_at:2026-10-08T00:00:00+00:00"}

@@ -1,0 +1,3 @@
+Looking in indexes: https://mirrors.aliyun.com/pypi/simple/
+Collecting torch==2.4.1
+  Downloading https://mirrors.aliyun.com/pypi/packages/5d/4c/b2a59ff0e265f5ee154f0d81e948b1518b94f545357731e1a3245ee5d45b/torch-2.4.1-cp310-cp310-win_amd64.whl (199.4 MB)

@@ -1,0 +1,42 @@
+== 1. 价值打分 ==
+  t1  low     score=0.1  你好呀
+  t2  high    score=0.9  我叫曹译霖，正在写知识代谢的论文
+  t3  low     score=0.1  今天天气不错
+  t4  low     score=0.1  中午吃了面条
+  t5  normal  score=0.5  晚上看了会儿电影
+  t6  normal  score=0.5  好的，记下了
+
+窗口 token：22 / 预算 18（需要压缩：True）
+
+== 2. 低价值压缩 ==
+压缩结果：日常闲聊 2 条
+压缩后 token：20
+  [user] 你好呀
+  [user] 我叫曹译霖，正在写知识代谢的论文
+  [system] 日常闲聊 2 条
+  [user] 晚上看了会儿电影
+  [assistant] 好的，记下了
+
+== 3. 纠错替换 ==
+  t8  correction score=0.8  刚才说错了，我是在写知识代谢的专利
+纠正后上下文（旧说法已从窗口剔除）：
+  [user] 你好呀
+  [system] 日常闲聊 2 条
+  [user] 晚上看了会儿电影
+  [assistant] 好的，记下了
+  [user] 刚才说错了，我是在写知识代谢的专利
+
+== 4. 淘汰 + 动态召回 ==
+  t9  high    score=0.9  我的项目叫 KGM，做知识代谢
+淘汰出窗口：['你好呀', '晚上看了会儿电影', '好的，记下了', '刚才说错了，我是在写知识代谢的专利']
+剩余 token：11
+  问：KGM → 1 条
+    ← context-ed257927b3  我的项目叫 KGM，做知识代谢  status=active
+  问：专利 → 1 条
+    ← context-4d16eb2730  刚才说错了，我是在写知识代谢的专利  status=active
+  问：论文 → 0 条
+
+== 库内核状态 ==
+  context-ed257927b3  active  我的项目叫 KGM，做知识代谢
+  context-4d16eb2730  active  刚才说错了，我是在写知识代谢的专利
+  context-9ef588eb77  deprecated  我叫曹译霖，正在写知识代谢的论文

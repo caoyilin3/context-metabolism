@@ -1,0 +1,19 @@
+{"timestamp": "2026-11-22T14:01:49.628326+00:00", "action": "create", "item_id": "news-6ed7ae15b1", "detail": "创建 news: OpenAI 发布 GPT-5.1"}
+{"timestamp": "2026-11-22T14:01:49.632326+00:00", "action": "create", "item_id": "news-f1cca419f6", "detail": "创建 news: 智谱完成 2 亿美元 B 轮融资"}
+{"timestamp": "2026-11-22T14:01:49.636326+00:00", "action": "create", "item_id": "news-d47c85f6da", "detail": "创建 news: 阿里开源 Qwen4 系列模型"}
+{"timestamp": "2026-11-22T14:01:49.640831+00:00", "action": "create", "item_id": "news-26078dc283", "detail": "创建 news: 某芯片厂 3nm 工艺量产"}
+{"timestamp": "2026-11-22T14:01:49.645830+00:00", "action": "create", "item_id": "news-5e040ee0b6", "detail": "创建 news: 云厂商对象存储降价 30%"}
+{"timestamp": "2026-11-22T14:01:49.651304+00:00", "action": "create", "item_id": "science-29ee695de3", "detail": "创建 science: 睡眠不足损害记忆巩固"}
+{"timestamp": "2026-11-22T14:01:49.656304+00:00", "action": "create", "item_id": "science-f1939be33b", "detail": "创建 science: CAP 定理的准确含义"}
+{"timestamp": "2026-11-22T14:01:49.661345+00:00", "action": "create", "item_id": "fake_science-c0b72de197", "detail": "创建 fake_science: 柠檬水可以治癌"}
+{"timestamp": "2026-11-22T14:01:49.666293+00:00", "action": "create", "item_id": "fake_science-b47e42d47c", "detail": "创建 fake_science: AI 将在 2027 年取代 80% 程序员"}
+{"timestamp": "2026-11-22T14:01:49.672798+00:00", "action": "create", "item_id": "news-8b386182e9", "detail": "创建 news: 某国产模型 11 月 25 日停止服务"}
+{"timestamp": "2026-11-22T14:01:49.678803+00:00", "action": "update", "item_id": "news-8b386182e9", "detail": "更新字段 ['expire_at']", "changes": {"expire_at": "2026-11-25T00:00:00+00:00"}}
+{"timestamp": "2026-11-22T14:01:49.693849+00:00", "action": "create", "item_id": "supplement-0f80d63e74", "detail": "创建 supplement: 辟谣：柠檬水不能治癌"}
+{"timestamp": "2026-11-22T14:01:49.705867+00:00", "action": "deprecate", "item_id": "fake_science-c0b72de197", "detail": "superseded_by:supplement-0f80d63e74"}
+{"timestamp": "2026-11-22T14:01:49.708190+00:00", "action": "supersede", "item_id": "fake_science-c0b72de197", "detail": "被 supplement-0f80d63e74 取代"}
+{"timestamp": "2026-11-22T14:01:49.716508+00:00", "action": "create", "item_id": "supplement-6daefd1cb1", "detail": "创建 supplement: 辟谣：AI 取代 80% 程序员查无出处"}
+{"timestamp": "2026-11-22T14:01:49.722012+00:00", "action": "deprecate", "item_id": "fake_science-b47e42d47c", "detail": "superseded_by:supplement-6daefd1cb1"}
+{"timestamp": "2026-11-22T14:01:49.724038+00:00", "action": "supersede", "item_id": "fake_science-b47e42d47c", "detail": "被 supplement-6daefd1cb1 取代"}
+{"timestamp": "2026-11-22T14:01:49.732277+00:00", "action": "delete", "item_id": "news-26078dc283", "detail": "expired_at:2026-10-08T00:00:00+00:00"}
+{"timestamp": "2026-11-22T14:01:49.737778+00:00", "action": "delete", "item_id": "news-5e040ee0b6", "detail": "expired_at:2026-10-22T00:00:00+00:00"}
