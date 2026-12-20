@@ -1,45 +1,57 @@
 param(
-    [string]$Profile = "desktop",
-    [string]$DshBin = "C:\Users\dell\AppData\Roaming\npm\node_modules\@deepseek-ai\dsh\lib\bin.js"
+    [string]$Profile = "desktop"
 )
 
 $ErrorActionPreference = "Stop"
 $here = $PSScriptRoot
-$homeDir = Join-Path $env:USERPROFILE ".dsh"
-$target = Join-Path $homeDir "profiles\$Profile\node_modules\dsh-plugin-context-metabolism"
+$dshHome = if ($env:DSH_HOME) { $env:DSH_HOME } else { Join-Path $env:USERPROFILE ".dsh" }
+$profileDir = Join-Path $dshHome "profiles\$Profile"
 
+if (-not (Test-Path (Join-Path $profileDir "package.json"))) {
+    Write-Host "DSH profile '$Profile' not found at $profileDir"
+    $profilesDir = Join-Path $dshHome "profiles"
+    if (Test-Path $profilesDir) {
+        $names = Get-ChildItem $profilesDir -Directory | Select-Object -ExpandProperty Name
+        if ($names) { Write-Host "Available profiles: $($names -join ', ')" }
+    }
+    Write-Host "Start DSH once first, then retry with a valid -Profile."
+    exit 1
+}
+
+$target = Join-Path $profileDir "node_modules\dsh-plugin-context-metabolism"
 Write-Host "Installing into $target ..."
-New-Item -ItemType Directory -Force $target | Out-Null
-Copy-Item -Recurse -Force (Join-Path $here "lib") (Join-Path $target "lib")
+New-Item -ItemType Directory -Force (Join-Path $target "lib") | Out-Null
+Copy-Item -Force (Join-Path $here "lib\*") (Join-Path $target "lib")
 Copy-Item -Force (Join-Path $here "package.json") $target
 Copy-Item -Force (Join-Path $here "cordis.patch.yml") $target
 
-$patch = Join-Path $homeDir "cordis.patch.yml"
-Copy-Item $patch "$patch.bak" -Force
-$text = Get-Content $patch -Raw -Encoding utf8
-if ($text -notmatch "dsh-plugin-context-metabolism") {
-    $text += @"
+$homePatch = Join-Path $dshHome "cordis.patch.yml"
+$hasHomeEntry = $false
+if (Test-Path $homePatch) {
+    $patchText = Get-Content $homePatch -Raw -Encoding UTF8
+    if ($patchText -match "(?m)^\s*-\s*id:\s*context-metabolism\s*$") { $hasHomeEntry = $true }
+}
 
-- insert:
-    - id: context-metabolism
-      name: dsh-plugin-context-metabolism
-      config:
-        dataDir: ''
-"@
-    Set-Content -Path $patch -Value $text -Encoding utf8 -NoNewline
-    Write-Host "Patch row appended."
+if ($hasHomeEntry) {
+    Write-Host "Found an existing context-metabolism entry in $homePatch; leaving it as-is."
 } else {
-    Write-Host "Patch row already present."
+    $pkgPath = Join-Path $profileDir "package.json"
+    $pkg = Get-Content $pkgPath -Raw -Encoding UTF8 | ConvertFrom-Json
+    if (-not $pkg.dsh -or -not $pkg.dsh.profile) {
+        Write-Host "Unexpected profile package.json (missing dsh.profile)."
+        exit 1
+    }
+    $bundles = @($pkg.dsh.profile.bundles)
+    if ($bundles -contains "dsh-plugin-context-metabolism") {
+        Write-Host "Bundle already registered in profile package.json."
+    } else {
+        Copy-Item $pkgPath "$pkgPath.bak-cm" -Force
+        $pkg.dsh.profile.bundles = @($bundles + "dsh-plugin-context-metabolism")
+        $json = $pkg | ConvertTo-Json -Depth 50
+        [System.IO.File]::WriteAllText($pkgPath, $json, (New-Object System.Text.UTF8Encoding($false)))
+        Write-Host "Registered bundle in profile package.json (backup: package.json.bak-cm)."
+    }
 }
 
-if (Test-Path $DshBin) {
-    Write-Host "Composed config check (warnings from a mismatched global dsh are ignored):"
-    $old = $ErrorActionPreference
-    $ErrorActionPreference = "Continue"
-    node $DshBin --profile $Profile --dump-config 2>$null |
-        Select-String -Pattern "context-metabolism" -Context 0,2
-    $ErrorActionPreference = $old
-}
-
-Write-Host "Restart DSH to activate the tools."
+Write-Host "Done. Fully quit and restart DSH to activate the context_* tools."
 exit 0

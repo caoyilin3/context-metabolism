@@ -72,7 +72,7 @@ python -m unittest tests.test_rules tests.test_lock -v
 ## DSH 插件
 
 `dsh-plugin/` 把同一组能力接进 DeepSeek Harness：模型可以直接调用 `context_score` /
-`context_compact` / `context_remember` / `context_recall` / `context_correct` 五个工具。
+`context_compact` / `context_remember` / `context_recall` / `context_correct` / `context_sweep` 六个工具。
 
 ```powershell
 cd "D:\Context Metabolism\dsh-plugin"

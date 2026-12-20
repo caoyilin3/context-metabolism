@@ -1,6 +1,6 @@
 # DSH 插件：Context Metabolism
 
-把 Context Metabolism 的五个能力注册成 DSH 工具，模型可以在会话里直接调用。
+把 Context Metabolism 的能力注册成 DSH 工具，模型可以在会话里直接调用。
 
 | 工具 | 作用 |
 | --- | --- |
@@ -20,13 +20,14 @@ cd "D:\Context Metabolism\dsh-plugin"
 .\install.ps1 -Profile desktop
 ```
 
-脚本做三件事：
+脚本做两件事：
 
-1. 把插件复制到 `~/.dsh/profiles/<profile>/node_modules/dsh-plugin-context-metabolism`；
-2. 在 `~/.dsh/cordis.patch.yml` 追加一行 `insert`（自动备份）；
-3. 用 `dsh --profile <profile> --dump-config` 验证插件行已进入组合树。
+1. 把插件复制到 `<DSH_HOME>/profiles/<profile>/node_modules/dsh-plugin-context-metabolism`（`DSH_HOME` 默认 `~/.dsh`）；
+2. 把 `dsh-plugin-context-metabolism` 注册进该 profile 的 `package.json` → `dsh.profile.bundles`（原文件备份 `package.json.bak-cm`）。
 
-然后**重启 DSH**，`context_score` 等工具会出现。
+如果 `~/.dsh/cordis.patch.yml` 不存在也没关系——脚本不依赖它。
+
+然后**完全退出并重启 DSH**，`context_score` 等工具会出现。
 
 ## 手动安装
 
