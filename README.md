@@ -74,10 +74,8 @@ python -m unittest tests.test_rules tests.test_lock -v
 `dsh-plugin/` 把同一组能力接进 DeepSeek Harness：模型可以直接调用 `context_score` /
 `context_compact` / `context_remember` / `context_recall` / `context_correct` / `context_sweep` 六个工具。
 
-```powershell
-cd "D:\Context Metabolism\dsh-plugin"
-.\install.ps1 -Profile desktop
-```
+**双击 `dsh-plugin\run.bat`** 即可一键安装（根目录的 `run.bat` 也行）。
+也可以手动执行 `.\install.ps1 -Profile desktop`。
 
 安装后重启 DSH 即可。细节见 [dsh-plugin/README.md](dsh-plugin/README.md)。
 

@@ -13,7 +13,13 @@
 
 存储是一个 JSON 文件（默认 `~/.dsh/storages/context-metabolism/context.json`），写入用临时文件 + rename，零第三方依赖。
 
-## 安装
+## 一键安装（推荐）
+
+**双击本目录的 `run.bat`** 即可（也可以在 PowerShell 里执行 `.\run.bat`）。
+脚本会自动识别 DSH 的 `desktop` / `web` profile，调用 `install.ps1` 完成安装，
+失败时会停住并显示错误信息。
+
+也可以只运行 PowerShell 脚本：
 
 ```powershell
 cd "D:\Context Metabolism\dsh-plugin"
@@ -32,20 +38,15 @@ cd "D:\Context Metabolism\dsh-plugin"
 ## 手动安装
 
 ```powershell
-$dst = "$env:USERPROFILE\.dsh\profiles\desktop\node_modules\dsh-plugin-context-metabolism"
-New-Item -ItemType Directory -Force $dst | Out-Null
-Copy-Item -Recurse -Force .\lib,.\package.json,.\cordis.patch.yml $dst
+$profile = "$env:USERPROFILE\.dsh\profiles\desktop"
+$dst = "$profile\node_modules\dsh-plugin-context-metabolism"
+New-Item -ItemType Directory -Force "$dst\lib" | Out-Null
+Copy-Item -Force .\lib\* "$dst\lib"
+Copy-Item -Force .\package.json,.\cordis.patch.yml $dst
 ```
 
-在 `~/.dsh/cordis.patch.yml` 末尾追加：
-
-```yaml
-- insert:
-    - id: context-metabolism
-      name: dsh-plugin-context-metabolism
-      config:
-        dataDir: ''
-```
+然后在 `$profile\package.json` 的 `dsh.profile.bundles` 数组里加入
+`"dsh-plugin-context-metabolism"`，再重启 DSH。
 
 ## 配置
 
